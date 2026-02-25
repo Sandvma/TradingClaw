@@ -1,0 +1,30 @@
+# Minimal DMRI feature pipeline for RL (M15)
+# Goal: generate a robust indicator set without labels/selection/genex.
+
+labeling:
+  enabled: false
+
+feature_generation:
+  # Reuse DMRI containers (paths resolved by build_feature_store_dmri.py)
+  container_configs:
+    - config/features/atr.yaml
+    - config/features/rsi.yaml
+    - config/features/macd.yaml
+    - config/features/adxr.yaml
+    - config/features/bb.yaml
+    - config/features/keltnerchannel.yaml
+    # - config/features/highest.yaml  # disabled (container missing in this DMRI_Extractor)
+    # - config/features/lowest.yaml   # disabled (container missing in this DMRI_Extractor)
+    - config/features/supertrend.yaml
+    - config/features/log_return.yaml
+    - config/features/range_volatility.yaml
+    - config/features/squeeze_score.yaml
+
+feature_selection:
+  enabled: false
+
+genex_operations:
+  enabled: false
+
+multicollinearity_filter:
+  enabled: false

@@ -1,0 +1,19 @@
+# Copy this file to mt5_env.ps1 and fill values.
+# Then:  . .\mt5_env.ps1
+
+$env:MT5_LOGIN = "<your_login>"
+$env:MT5_PASSWORD = "<your_password>"
+$env:MT5_SERVER = "<your_server>"  # e.g. ICMarketsSC-Demo
+
+# Bridge auth token (required)
+$env:MT5_BRIDGE_TOKEN = "<long_random_token>"
+
+# Risk guardrails
+$env:MT5_DAILY_MAX_DD_PCT = "2.0"
+$env:MT5_MAX_TRADES_PER_DAY = "12"
+$env:MT5_MAX_LOT = "0.30"
+$env:MT5_ALLOWED_SYMBOLS = "EURUSD,USDJPY,GBPUSD,XAUUSD,XTIUSD,XBRUSD,US30,NAS100,SPX500,GER40,BTCUSD,ETHUSD"
+
+# Bridge bind
+$env:MT5_BRIDGE_HOST = "127.0.0.1"
+$env:MT5_BRIDGE_PORT = "8787"

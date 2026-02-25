@@ -1,0 +1,30 @@
+{
+  "tag": "ROBUSTNESS",
+  "title": "Plan A/B persistence + plan_ref tagging in trade journal",
+  "source": {"channel": "telegram", "chat_id": 1791735470, "message_id": 863, "author": "Sandro"},
+  "summary": [
+    "Pre-NY cron now persists Plan A/B to logs/plan_ab_YYYY-MM-DD.md and logs/plan_ab_YYYY-MM-DD.json",
+    "MT5 bridge now tags each /order with plan_ref A/B/none by reading plan_ab JSON and logs it into mt5_trades_YYYY-MM-DD.jsonl",
+    "Post-close cron reads the saved plan_ab files for audit"
+  ],
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {"name": "workspace", "notes": "mt5_bridge.py updated + py_compile ok"},
+      {"name": "cron", "notes": "Pre-NY and Post-close job payloads updated"}
+    ]
+  },
+  "stance": [
+    "Enables strict audit: plan -> decision -> execution -> outcome",
+    "Reduces reliance on chat memory"
+  ],
+  "decision": {
+    "action_taken": "config_change",
+    "details": {
+      "files": ["mt5_bridge.py"],
+      "logs_added": ["plan_ab_YYYY-MM-DD.json", "mt5_trades_YYYY-MM-DD.jsonl.plan_ref"]
+    },
+    "owner_confirmed": true
+  },
+  "files_touched": ["mt5_bridge.py"]
+}

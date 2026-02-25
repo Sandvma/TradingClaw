@@ -1,0 +1,9 @@
+{
+  "date": "2026-02-04",
+  "tz": "America/Costa_Rica",
+  "instruments": {
+    "EURUSD": {"A": {"side": "sell"}, "B": {"side": "buy"}},
+    "USDJPY": {"A": {"side": "buy"}, "B": {"side": "sell"}},
+    "XAUUSD": {"A": {"side": "buy"}, "B": {"side": "sell"}}
+  }
+}

@@ -1,0 +1,52 @@
+# SAC config (continuous action) for DMRI feature store
+algo: sac
+
+window_size: 50
+learning_rate: 0.0003
+gamma: 0.99
+batch_size: 256
+
+# SAC specific
+buffer_size: 1000000
+learning_starts: 5000
+train_freq: 1
+gradient_steps: 1
+tau: 0.005
+ent_coef: auto
+
+# Training
+total_timesteps: 200000
+train_episode_steps: 200000
+test_episode_steps: 500000
+max_steps_eval: 200000
+
+# Action + anti-churn
+action_mode: continuous
+deadband: 0.08
+min_hold_steps: 0
+
+# Costs / risk
+spread_cost_mult: 1.0
+commission_bps: 1.0
+risk_lambda: 0.02
+
+# Split
+test_frac: 0.2
+steps_per_year: 24192
+
+tensorboard_log: ./tensorboard
+
+# Data path (informational)
+data_path: C:/Users/svmal/clawd/rl_trading/data/feature_store/EURUSD_m15_dmri.parquet
+
+# Feature selection + scaling
+feature_prefix: dmri_
+feature_allowlist_regex:
+  - '^dmri_log_return$'
+  - '^dmri_atr_(14|21|28)$'
+  - '^dmri_rsi_(14|21|50)$'
+  - '^dmri_macd_(line|signal|hist)_12_26_9$'
+  - '^dmri_supertrend_14_2\\.0$'
+  - '^dmri_RVN$'
+  - '^dmri_SqueezeScore$'
+max_features: 64

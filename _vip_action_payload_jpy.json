@@ -1,0 +1,31 @@
+{
+  "tag": "ROBUSTNESS",
+  "title": "Deleveraging: block JPY pairs + widen JPY ATR stops",
+  "source": {"channel": "telegram", "chat_id": 1791735470, "message_id": 812, "author": "Sandro"},
+  "summary": [
+    "Implemented stress-mode gate: when stress_mode=deleveraging (conf>=0.7), skip all JPY FX pairs",
+    "Added per-symbol risk tweak: for JPY pairs widen SL/TP ATR multipliers by +30% (autosize reduces lot)",
+    "Restarted mt5_brain to apply changes"
+  ],
+  "verification": {
+    "status": "verified",
+    "sources": [
+      {"name": "workspace", "notes": "mt5_brain.py updated + py_compile ok"},
+      {"name": "runtime", "notes": "mt5_brain restarted and running"}
+    ]
+  },
+  "stance": [
+    "Reduce whipsaw stop-outs on JPY during stress",
+    "Keep risk per trade controlled via autosizing"
+  ],
+  "decision": {
+    "action_taken": "risk_adjust",
+    "details": {
+      "stress_block_jpy": true,
+      "jpy_atr_mult_factor": 1.3,
+      "applies_to": "FX pairs containing JPY"
+    },
+    "owner_confirmed": true
+  },
+  "files_touched": ["mt5_brain.py"]
+}

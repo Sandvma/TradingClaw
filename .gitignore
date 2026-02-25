@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs / generated data
+logs/
+memory/
+pydeps/
+backups/
+secrets/
+*.log
+
+# Local exports / diagnostics
+status_all.txt
+_ls.txt
+
+# Scratch scripts/tests
+/tmp_*
+test.py
+mt5_init_test.py
+
+# Secrets / local tokens / sessions
+mt5_bridge_token.txt
+mt5_env.ps1
+google_token.json
+google_oauth_client.json
+*.session
+telegram_qr.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Browser automation profiles / caches (Playwright/Puppeteer)
+.playwright*/
+.playwright-profile*/
+.pw*/
+.pw-profile*/
+.browser*/
+browser-profile*/
+browser_profile*/
+browser_profiles*/
+browser-profiles*/
+.tmp_tv_profile*/
+profiles/
+
+# Specific large local browser profiles created in this repo
+browser_profile_clawd/
+pw-profile-clawd/
+
+# Temporary / scratch
+_tmp*/
+tmp/
+tmp_*.py
+tmp_*.js
+tmp_*.cmd
+tmp_*.txt
+output*.txt
+outputs/
+reports/
+Data Cleaned/
+
+# Archives
+_archive/
+
+# Embedded repos / vendor
+mcp-server-mql5/
+
+# Local watchdog stdout/stderr dumps
+_watchdog_stdout.txt
+_watchdog_stderr.txt
+watchdog_output*.txt
+
+# ML junk
+.tensorboard/
+tensorboard/

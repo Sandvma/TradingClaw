@@ -1,0 +1,2 @@
+@echo off
+clawdbot cron add --name "MT5 deals snapshot (hourly)" --description "Snapshot MT5 deals for analysis/learning (demo-first). Writes logs/mt5_deals_YYYY-MM-DD.json." --every 1h --session isolated --wake next-heartbeat --message "Run PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\svmal\clawd\run_mt5_deals_snapshot.ps1 . Expect: writes logs/mt5_deals_YYYY-MM-DD.json. On failure: include exit code + stderr summary." --timeout 60000

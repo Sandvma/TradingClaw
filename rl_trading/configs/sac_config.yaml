@@ -1,0 +1,36 @@
+algo: sac
+window_size: 50
+learning_rate: 0.0003
+gamma: 0.99
+n_steps: 2048 # Not used by SAC directly but good for consistency in env wrappers if any
+batch_size: 256
+buffer_size: 1000000
+learning_starts: 1000
+ent_coef: "auto"
+train_freq: 1
+gradient_steps: 1
+tau: 0.005
+
+# Training
+total_timesteps: 50000
+train_episode_steps: 200000
+
+# Continuous Action Mode
+action_mode: continuous # limits: [-1, 1]
+deadband: 0.02 # soft deadband around 0
+risk_lambda: 0.05 # Volatility penalty coefficient (based on literature)
+
+# Costs
+spread_cost_mult: 1.0
+commission_bps: 0.2
+
+# Reward Engineering
+reward_metric: log_ret # options: log_ret, sharpe
+sharpe_window: 252 # window for rolling sharpe reward
+
+# Walk-forward / Split (Same as PPO for fair comparison)
+test_frac: 0.2
+test_episode_steps: 500000
+steps_per_year: 362880
+
+tensorboard_log: ./tensorboard

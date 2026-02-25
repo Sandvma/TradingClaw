@@ -1,0 +1,13 @@
+# requirements.txt for RL trading project
+stable-baselines3[extra]
+torch
+pandas
+numpy
+scikit-learn
+pyyaml
+gymnasium
+# opcional para datos
+yfinance
+# para visualización
+matplotlib
+seaborn

@@ -1,0 +1,32 @@
+# PPO config using DEFAULT env features (no DMRI)
+algo: ppo
+
+window_size: 50
+learning_rate: 0.0003
+gamma: 0.99
+n_steps: 2048
+batch_size: 64
+
+total_timesteps: 200000
+train_episode_steps: 200000
+test_episode_steps: 500000
+max_steps_eval: 200000
+
+action_mode: discrete3
+
+deadband: 0.02
+spread_cost_mult: 1.0
+commission_bps: 0.5
+risk_lambda: 0.005
+min_hold_steps: 2
+
+test_frac: 0.2
+steps_per_year: 24192
+
+tensorboard_log: ./tensorboard
+
+# IMPORTANT: no external features
+feature_prefix: null
+feature_allowlist_regex: null
+feature_denylist_regex: null
+max_features: null

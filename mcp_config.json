@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mql5": {
+      "command": "C:\\Python313\\python.exe",
+      "args": ["-m", "mcp_server_mql5.server"],
+      "cwd": "C:\\Users\\svmal\\clawd\\mcp-server-mql5"
+    }
+  }
+}

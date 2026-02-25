@@ -1,0 +1,13 @@
+{
+  "tag": "ROBUSTNESS",
+  "title": "VIP triage action register (jsonl)",
+  "source": {"channel": "telegram", "chat_id": -5266469214, "message_id": 778, "author": "Sandro"},
+  "summary": [
+    "Created vip_actions.jsonl for recording triage conclusions -> decisions/actions",
+    "Added schema file vip_actions_schema.md",
+    "Added helper vip_actions_append.py"
+  ],
+  "verification": {"status": "verified", "sources": [{"name": "workspace", "notes": "files created"}]},
+  "stance": ["Start logging OPERATIVE/ROBUSTNESS outcomes here"],
+  "decision": {"action_taken": "config_change", "details": {"files": ["logs/vip_actions.jsonl", "vip_actions_schema.md", "vip_actions_append.py"]}, "owner_confirmed": true}
+}

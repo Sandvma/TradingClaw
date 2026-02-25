@@ -1,0 +1,63 @@
+window_size: 50
+learning_rate: 0.0003
+gamma: 0.99
+n_steps: 2048
+batch_size: 64
+
+# Para un "bien hecho" realista, sube esto (ej: 200_000+)
+# (por ahora lo subo para que aprenda algo sin tardar demasiado)
+total_timesteps: 50000
+
+# Acción y anti-overtrading (crítico en RL trading)
+action_mode: discrete3     # recommended: discrete3 | continuous
+deadband: 0.02             # solo aplica si action_mode=continuous
+
+# Costos (mejor práctica: incluir spread + comisión)
+spread_cost_mult: 1.0      # paga ~half-spread por cambio de posición (0.5) o full spread (1.0)
+commission_bps: 3.0        # fricción extra fuerte para matar el churn
+risk_lambda: 0.05          # penalización más fuerte por churn/turnover
+min_hold_steps: 12         # en M15: mínimo 12 velas (~3h) para reducir flip-flop
+
+# Split walk-forward (si no los pones, usa test_frac)
+# train_start: 2004-01-02
+# train_end: 2022-12-31
+# test_start: 2023-01-01
+# test_end: 2025-05-02
+
+test_frac: 0.2
+
+# Cap de steps por episodio para que PPO sea tractable
+test_episode_steps: 500000
+train_episode_steps: 200000
+
+# 15-min bars => 252*24*4
+a_steps_per_year_note: 252*24*4
+steps_per_year: 24192
+
+tensorboard_log: ./tensorboard
+
+# (Legacy) no usado por walk-forward scripts; se mantiene por compatibilidad
+# Ruta al archivo Parquet (M15 recomendado)
+# Si usas feature-store (DMRI), apunta aquí y setea feature_prefix.
+data_path: C:/Users/svmal/clawd/rl_trading/data/feature_store/EURUSD_m15_dmri.parquet
+
+# External features (DMRI)
+feature_prefix: dmri_
+
+# Feature selection + scaling (NEW)
+# Use regex allowlist to keep a compact, scale-stable subset.
+# If unset, all dmri_* would be used (too many).
+feature_allowlist_regex:
+  - "^dmri_log_return$"
+  - "^dmri_atr_(14|21|28)$"
+  - "^dmri_rsi_(14|21|50)$"
+  - "^dmri_macd_(line|signal|hist)_12_26_9$"
+  - '^dmri_supertrend_14_2\.0$'
+  - "^dmri_RVN$"
+  - "^dmri_SqueezeScore$"
+
+# Optional: deny patterns
+# feature_denylist_regex: []
+
+# Optional hard cap after filtering
+max_features: 64

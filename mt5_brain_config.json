@@ -1,0 +1,236 @@
+{
+  "mode": "live",
+  "symbols": {
+    "fx": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "USDCAD",
+      "USDCHF",
+      "AUDUSD",
+      "NZDUSD",
+      "EURJPY",
+      "GBPJPY"
+    ],
+    "metals": [
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "energy": [
+      "XTIUSD",
+      "XBRUSD"
+    ],
+    "indices": [
+      "US30",
+      "US500",
+      "USTEC",
+      "DE40",
+      "UK100",
+      "STOXX50"
+    ],
+    "crypto": [
+      "BTCUSD",
+      "ETHUSD"
+    ]
+  },
+  "timeframes": {
+    "context": "H1",
+    "confirm": "M15",
+    "entry": "M5"
+  },
+  "regime": {
+    "sep_threshold_default": 0.0015,
+    "sep_threshold_by_symbol": {
+      "BTCUSD": 0.0025,
+      "ETHUSD": 0.0025,
+      "US30": 0.002,
+      "US500": 0.0015,
+      "USTEC": 0.0018,
+      "XAUUSD": 0.0012,
+      "XAGUSD": 0.0018
+    }
+  },
+  "portfolio": {
+    "max_trades_per_symbol_per_session": 2,
+    "max_concurrent_positions": 3,
+    "cooldown_minutes_after_trade": 20
+  },
+  "risk": {
+    "use_bridge_autosize": true,
+    "default_sl_atr_mult": 1.2,
+    "default_tp_atr_mult": 1.6,
+    "sl_atr_mult_by_symbol": {
+      "EURUSD": 1.3,
+      "GBPUSD": 1.2,
+      "BTCUSD": 1.4
+    },
+    "tp_atr_mult_by_symbol": {
+      "EURUSD": 1.5,
+      "GBPUSD": 1.4,
+      "BTCUSD": 1.6
+    }
+  },
+  "news": {
+    "enabled": true,
+    "soft_mode": "block_impacted_assets",
+    "failsafe": "none",
+    "context_stale_s": 21600,
+    "soft_rules": {
+      "min_atr_over_spread": 0
+    }
+  },
+  "pulse": {
+    "stale_block_s": 1800
+  },
+  "technical_filters": {
+    "enabled": true,
+    "timeframe": "H1",
+    "scoring": {
+      "min_points": 6,
+      "must_have": [
+        "ema_trend",
+        "sma200_bias",
+        "adx_strength"
+      ],
+      "w_ema": 2,
+      "w_sma200": 2,
+      "w_adx": 1,
+      "w_macd": 1,
+      "w_rsi": 1,
+      "w_stoch": 1,
+      "w_atr": 1,
+      "w_bb": 1
+    },
+    "indicators": {
+      "ADX": {
+        "period": 14,
+        "min_strength": 30,
+        "max_weak": 20
+      },
+      "EMA": {
+        "fast": 20,
+        "slow": 50,
+        "direction": "above"
+      },
+      "SMA200": {
+        "period": 200,
+        "bias": "follow"
+      },
+      "RSI": {
+        "period": 14,
+        "oversold": 30,
+        "overbought": 70
+      },
+      "Stochastic": {
+        "k_period": 14,
+        "d_period": 3,
+        "oversold": 20,
+        "overbought": 80
+      },
+      "MACD": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "min_trend": 0
+      },
+      "ATR": {
+        "period": 14,
+        "high_vol_threshold": 0.015,
+        "sl_mult_low_vol": 1.2,
+        "sl_mult_high_vol": 1.4,
+        "tp_mult_low_vol": 1.6,
+        "tp_mult_high_vol": 1.8
+      },
+      "Bollinger": {
+        "period": 20,
+        "dev": 2
+      }
+    },
+    "session_windows": {
+      "asia": [
+        "00:00",
+        "23:59"
+      ],
+      "ny_open": [
+        "00:00",
+        "23:59"
+      ],
+      "eu_london": [
+        "00:00",
+        "23:59"
+      ]
+    }
+  },
+  "strategies": {
+    "tpc_pullback": {
+      "enabled": true,
+      "version": "v2",
+      "session_window": [
+        "00:00",
+        "23:59"
+      ],
+      "session_window_by_symbol": {
+        "GBPUSD": [
+          "00:00",
+          "23:59"
+        ]
+      },
+      "notes": "disabled pending robust v2 (regime+vol filters)",
+      "v2": {
+        "atr_expand_mult": 1.1,
+        "confirm_body_frac_min": 0.45,
+        "swing_lookback_bars": 16,
+        "break_buffer_atr": 0.05
+      }
+    },
+    "orb_retest": {
+      "enabled": true,
+      "or_windows": {
+        "fx_metals": [
+          "02:00",
+          "02:30"
+        ],
+        "indices_energy": [
+          "07:30",
+          "08:00"
+        ]
+      },
+      "break_buffer_atr": 0.1,
+      "max_retest_bars": 12,
+      "min_after_bars": 20
+    },
+    "sqz_expand": {
+      "enabled": true,
+      "squeeze_n": 14,
+      "break_buffer_atr": 0.18
+    },
+    "breakout_london_asia_range": {
+      "enabled": true,
+      "session_window": [
+        "18:00",
+        "03:30"
+      ],
+      "range_lookback_bars": 72,
+      "atr_expand_mult": 1.1
+    },
+    "ny_pullback_trend": {
+      "enabled": true,
+      "session_window": [
+        "00:00",
+        "23:59"
+      ],
+      "pullback_ema_dist_max": 0.001,
+      "swing_lookback_bars": 12
+    },
+    "meanrev_liquidity_sweep": {
+      "enabled": true,
+      "require_range_regime": true,
+      "range_bars": 20,
+      "min_sweep_atr": 0.1,
+      "session_window": [
+        "00:00",
+        "23:59"
+      ]
+    }
+  }
+}

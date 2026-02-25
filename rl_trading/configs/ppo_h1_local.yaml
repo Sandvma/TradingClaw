@@ -1,0 +1,33 @@
+algo: ppo
+
+# === Datos (H1) ===
+# Este archivo ya está incluido en el proyecto.
+data_path: rl_trading/data/EURUSD_cleaned_H1.parquet
+
+# === Ventana/acciones ===
+window_size: 48              # 48 horas de contexto
+action_mode: discrete3
+
+# === Hyperparams básicos (PPO) ===
+learning_rate: 0.0003
+gamma: 0.99
+n_steps: 2048
+batch_size: 64
+total_timesteps: 100000
+
+# === Costos y anti-churn (ajustados para H1) ===
+deadband: 0.02
+spread_cost_mult: 1.0
+commission_bps: 2.0
+risk_lambda: 0.03
+min_hold_steps: 3            # mínimo 3 horas por posición para reducir flip-flop
+
+# === Split walk-forward (si no lo pones, usa test_frac) ===
+test_frac: 0.2
+train_episode_steps: 200000
+test_episode_steps: 500000
+
+# 1h bars => 252*24
+steps_per_year: 6048
+
+tensorboard_log: ./tensorboard

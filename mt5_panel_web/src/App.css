@@ -1,0 +1,101 @@
+#root { max-width: 1120px; margin: 0 auto; padding: 18px; }
+
+.container { display: flex; flex-direction: column; gap: 16px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+}
+
+nav { display: flex; gap: 10px; }
+
+button {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0,229,255,0.55);
+  box-shadow: 0 0 0 2px rgba(0,229,255,0.10), 0 0 18px rgba(0,229,255,0.12);
+}
+
+button.active {
+  border-color: rgba(255,61,242,0.65);
+  box-shadow: 0 0 0 2px rgba(255,61,242,0.12), 0 0 18px rgba(255,61,242,0.10);
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.35px;
+  color: rgba(255,255,255,0.88);
+}
+
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.muted { color: var(--muted); font-size: 0.95em; }
+
+.error {
+  border: 1px solid rgba(255,61,242,0.35);
+  background: linear-gradient(180deg, rgba(255,61,242,0.10), rgba(0,229,255,0.06));
+  padding: 10px 12px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px rgba(255,61,242,0.08), 0 0 22px rgba(255,61,242,0.12);
+}
+
+.feed { max-height: 60vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.25);
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+}
+
+input:focus {
+  outline: none;
+  border-color: rgba(0,229,255,0.55);
+  box-shadow: 0 0 0 2px rgba(0,229,255,0.12);
+}
+
+footer { padding-top: 8px; }
